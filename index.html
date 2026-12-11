@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeLab – Cursos e Eventos de Tecnologia</title>
+  <!-- CSS externo: nenhuma formatação é feita dentro deste arquivo HTML -->
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <p class="marca">CodeLab</p>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#buscar">Buscar</a>
+      <a href="#inscricao">Inscrição</a>
+    </nav>
+    <p id="saudacao" class="saudacao" hidden></p>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Aprenda tecnologia com quem já faz</h1>
+        <p>A CodeLab reúne cursos práticos e eventos de programação, dados e nuvem. Escolha uma trilha, acompanhe o cronograma e garanta sua vaga em poucos minutos.</p>
+        <p>As turmas são pequenas e cada módulo termina com um projeto que você pode colocar no portfólio.</p>
+        <a class="botao" href="#inscricao">Quero me inscrever</a>
+      </div>
+      <img src="imagens/banner.svg" alt="Ilustração de uma janela de editor de código em tons de roxo e amarelo" width="480" height="320">
+    </section>
+
+    <section id="beneficios">
+      <h2>O que você leva dos nossos cursos</h2>
+      <p>Cada curso foi desenhado para sair da teoria e chegar rápido à prática:</p>
+      <ul>
+        <li>Aulas ao vivo com gravação disponível por 12 meses</li>
+        <li>Projeto final revisado por um instrutor</li>
+        <li>Certificado de conclusão com carga horária</li>
+        <li>Comunidade de alunos para tirar dúvidas</li>
+      </ul>
+    </section>
+
+    <section id="cronograma">
+      <h2>Cronograma e planos</h2>
+      <p>Confira as próximas turmas e os valores de cada curso.</p>
+      <table>
+        <caption>Próximas turmas da CodeLab</caption>
+        <thead>
+          <tr>
+            <th>Curso</th>
+            <th>Início</th>
+            <th>Carga horária</th>
+            <th>Modalidade</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML e CSS do zero</td>
+            <td>20/01/2027</td>
+            <td>30 h</td>
+            <td>Online</td>
+            <td>R$ 190</td>
+          </tr>
+          <tr>
+            <td>JavaScript essencial</td>
+            <td>03/02/2027</td>
+            <td>40 h</td>
+            <td>Online</td>
+            <td>R$ 290</td>
+          </tr>
+          <tr>
+            <td>Banco de dados com SQL</td>
+            <td>17/02/2027</td>
+            <td>36 h</td>
+            <td>Presencial</td>
+            <td>R$ 320</td>
+          </tr>
+          <tr>
+            <td>Workshop de Computação em Nuvem</td>
+            <td>06/03/2027</td>
+            <td>8 h</td>
+            <td>Presencial</td>
+            <td>R$ 90</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="buscar">
+      <h2>Buscar cursos</h2>
+      <p>Filtre por palavra-chave ou modalidade. Ao buscar, os filtros aparecem no endereço da página (método GET).</p>
+
+      <!-- Formulário (a): busca com método GET. Os campos viajam na URL, ex.: index.html?busca=sql&modalidade=online -->
+      <form action="index.html#buscar" method="get" class="formulario">
+        <label for="busca">Palavra-chave</label>
+        <input type="search" id="busca" name="busca" placeholder="Ex.: JavaScript">
+
+        <label for="modalidade">Modalidade</label>
+        <select id="modalidade" name="modalidade">
+          <option value="">Todas</option>
+          <option value="online">Online</option>
+          <option value="presencial">Presencial</option>
+        </select>
+
+        <button type="submit" class="botao">Buscar cursos</button>
+      </form>
+      <p id="resultado-busca" class="aviso-busca" hidden></p>
+    </section>
+
+    <section id="inscricao">
+      <h2>Inscrição de aluno</h2>
+      <p>Preencha seus dados para reservar sua vaga. A idade mínima para se inscrever é 16 anos.</p>
+
+      <!--
+        Formulário (b): cadastro com método POST.
+        Por que não usar GET aqui? No GET os dados vão na URL (ex.: ?nome=Ana&senha=1234).
+        A URL fica gravada no histórico do navegador, em favoritos, em logs de servidores e
+        proxies, e pode ser vista por quem estiver ao lado ou ao compartilhar o link.
+        Além disso, a URL tem tamanho limitado. Com POST, os dados seguem no corpo da
+        requisição HTTP, fora da URL, o que é o adequado para dados pessoais e senhas
+        (sempre combinado com HTTPS para proteger o conteúdo durante o trânsito).
+      -->
+      <form id="form-inscricao" action="index.html" method="post" class="formulario">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" required autocomplete="name">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" name="idade" min="1" max="120" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" minlength="6" required autocomplete="new-password">
+
+        <button type="submit" class="botao">Enviar inscrição</button>
+        <p id="mensagem" role="alert" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 CodeLab – Cursos e Eventos de Tecnologia. Protótipo acadêmico.</p>
+    <nav aria-label="Navegação do rodapé">
+      <a href="#inicio">Voltar ao topo</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

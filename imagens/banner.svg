@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Janela de código com ícones de cursos">
+  <rect width="480" height="320" rx="18" fill="#2A1F6B"/>
+  <rect x="36" y="40" width="408" height="240" rx="12" fill="#17123F"/>
+  <rect x="36" y="40" width="408" height="34" rx="12" fill="#3B2F8F"/>
+  <circle cx="62" cy="57" r="6" fill="#FFC83D"/>
+  <circle cx="84" cy="57" r="6" fill="#8B7CF6"/>
+  <circle cx="106" cy="57" r="6" fill="#C9C2FF"/>
+  <rect x="62" y="100" width="90" height="10" rx="5" fill="#FFC83D"/>
+  <rect x="164" y="100" width="150" height="10" rx="5" fill="#8B7CF6"/>
+  <rect x="86" y="128" width="130" height="10" rx="5" fill="#C9C2FF"/>
+  <rect x="228" y="128" width="80" height="10" rx="5" fill="#8B7CF6"/>
+  <rect x="86" y="156" width="60" height="10" rx="5" fill="#FFC83D"/>
+  <rect x="158" y="156" width="170" height="10" rx="5" fill="#C9C2FF"/>
+  <rect x="62" y="184" width="120" height="10" rx="5" fill="#8B7CF6"/>
+  <rect x="62" y="226" width="14" height="22" rx="3" fill="#FFC83D"/>
+  <text x="330" y="250" font-family="monospace" font-size="38" fill="#FFC83D">&lt;/&gt;</text>
+</svg>
